@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../api';
+import api, { API_BASE_URL } from '../api';
 import axios from 'axios';
 import { Search, Calendar, MapPin } from 'lucide-react';
 
@@ -35,8 +35,7 @@ function StopAutocomplete({ label, placeholder, value, onChange }) {
     }
     let cancelled = false;
     setLoading(true);
-    const baseURL = import.meta.env.VITE_API_URL || 'https://where-is-my-bus-backend-ox7r.onrender.com/api';
-    axios.get(`${baseURL}/stops/search?q=${encodeURIComponent(debouncedQuery)}`)
+    axios.get(`${API_BASE_URL}/stops/search?q=${encodeURIComponent(debouncedQuery)}`)
       .then(res => {
         if (!cancelled) {
           // Deduplicate by stop name (case-insensitive)

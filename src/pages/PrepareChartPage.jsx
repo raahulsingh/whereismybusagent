@@ -5,7 +5,11 @@ import './SeatLayout.css'; // Reuse some layout styles if needed
 
 import { useSearchParams } from 'react-router-dom';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
+const API_BASE =
+  window.location.protocol === 'https:' &&
+  (import.meta.env.VITE_API_URL || '').startsWith('http://')
+    ? 'https://where-is-my-bus-backend-ox7r.onrender.com/api'
+    : import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
 
 export default function PrepareChartPage() {
   const [searchParams] = useSearchParams();

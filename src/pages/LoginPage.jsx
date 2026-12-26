@@ -22,7 +22,11 @@ export default function LoginPage() {
       localStorage.setItem('agent_data', JSON.stringify(res.data.agent));
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to login');
+      if (!err.response) {
+        setError('Unable to reach the login server. Please try again.');
+      } else {
+        setError(err.response.data?.error || 'Failed to login');
+      }
     } finally {
       setLoading(false);
     }

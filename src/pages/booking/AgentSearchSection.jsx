@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import api from '../../api';
+import api, { API_BASE_URL } from '../../api';
 import axios from 'axios';
 import { Search, Calendar, MapPin } from 'lucide-react';
 
@@ -24,8 +24,7 @@ function StopInput({ label, placeholder, value, onChange }) {
   useEffect(() => {
     if (debounced.length < 2) { setSuggestions([]); return; }
     let c = false;
-    const base = import.meta.env.VITE_API_URL || 'https://where-is-my-bus-backend-ox7r.onrender.com/api';
-    axios.get(`${base}/stops/search?q=${encodeURIComponent(debounced)}`)
+    axios.get(`${API_BASE_URL}/stops/search?q=${encodeURIComponent(debounced)}`)
       .then(r => {
         if (c) return;
         const seen = new Set();

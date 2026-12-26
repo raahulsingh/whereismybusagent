@@ -1,12 +1,8 @@
 import axios from 'axios';
 
-const FALLBACK_API_URL = 'https://where-is-my-bus-backend-ox7r.onrender.com/api';
-const configuredApiUrl = import.meta.env.VITE_API_URL || FALLBACK_API_URL;
-
-export const API_BASE_URL =
-  window.location.protocol === 'https:' && configuredApiUrl.startsWith('http://')
-    ? FALLBACK_API_URL
-    : configuredApiUrl;
+export const API_BASE_URL = import.meta.env.PROD
+  ? '/api'
+  : import.meta.env.VITE_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,

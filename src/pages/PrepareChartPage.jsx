@@ -1,15 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../api';
 import { Bus, Calendar, User, Phone, Printer, Trash2, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import './SeatLayout.css'; // Reuse some layout styles if needed
 
 import { useSearchParams } from 'react-router-dom';
-
-const API_BASE =
-  window.location.protocol === 'https:' &&
-  (import.meta.env.VITE_API_URL || '').startsWith('http://')
-    ? 'https://where-is-my-bus-backend-ox7r.onrender.com/api'
-    : import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
 
 export default function PrepareChartPage() {
   const [searchParams] = useSearchParams();
@@ -53,7 +48,7 @@ export default function PrepareChartPage() {
 
   const fetchBuses = async () => {
     try {
-      const res = await axios.get(`${API_BASE}/agent/my-buses`, {
+      const res = await axios.get(`${API_BASE_URL}/agent/my-buses`, {
         headers: { 'X-Agent-Token': token }
       });
       setBuses(res.data);
@@ -74,7 +69,7 @@ export default function PrepareChartPage() {
     setError('');
     setSuccess('');
     try {
-      const res = await axios.get(`${API_BASE}/agent/chart/check`, {
+      const res = await axios.get(`${API_BASE_URL}/agent/chart/check`, {
         headers: { 'X-Agent-Token': token },
         params: { busId: selectedBus, date: selectedDate }
       });
@@ -108,7 +103,7 @@ export default function PrepareChartPage() {
 
     setLoading(true);
     try {
-      await axios.post(`${API_BASE}/agent/chart/prepare`, {
+      await axios.post(`${API_BASE_URL}/agent/chart/prepare`, {
         busId: selectedBus,
         date: selectedDate,
         driverName,
@@ -129,7 +124,7 @@ export default function PrepareChartPage() {
 
   const handleDeleteRequest = async () => {
     try {
-      await axios.post(`${API_BASE}/agent/chart/delete-request`, {
+      await axios.post(`${API_BASE_URL}/agent/chart/delete-request`, {
         chartId: chartData.chart.id
       }, {
         headers: { 'X-Agent-Token': token }
@@ -143,7 +138,7 @@ export default function PrepareChartPage() {
 
   const handleDeleteConfirm = async () => {
     try {
-      await axios.delete(`${API_BASE}/agent/chart/delete`, {
+      await axios.delete(`${API_BASE_URL}/agent/chart/delete`, {
         headers: { 'X-Agent-Token': token },
         params: { chartId: chartData.chart.id, otp }
       });
